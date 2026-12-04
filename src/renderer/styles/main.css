@@ -295,16 +295,11 @@ body {
 .btn-submit {
   width: 100%;
   padding: 12px;
-  background-color: #1d4ed8;
+  background-color: #4b4e54;
   color: white;
   border: none;
   border-radius: 10px;
   font-size: 16px;
   font-weight: 600;
-  cursor: pointer;
   transition: background-color 0.2s;
-}
-
-.btn-submit:hover {
-  background-color: #005a9e;
 }
