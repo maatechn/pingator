@@ -1,4 +1,5 @@
 export class Modal {
+    #controller = null;
 
     constructor(onSaveCallback) {
         const modal = document.createElement('div');
@@ -17,6 +18,9 @@ export class Modal {
     }
 
     close() {
+        this.nameChecked = false;
+        this.ipChecked = false;
+        this.disableCreateBtn();
         this.modal.remove();
     }
 
@@ -31,13 +35,21 @@ export class Modal {
         this.modal.append(closeBtn);
     }
 
+    isNameValid(name) {
+        if (typeof name !== 'string') return false;
+
+        const regex = /^(?=.{1,253}$)(?:(?!-)[a-zA-Z0-9-]{1,63}(?<!-)\.)*(?!-)[a-zA-Z0-9-]{1,63}(?<!-)$/;
+        this.nameChecked = regex.test(name);
+        return this.nameChecked;
+    }
+
     renderNameInput() {
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
         nameInput.placeholder = 'Enter name of host';
 
         nameInput.addEventListener('input', (event) => {
-            console.log(event);
+            this.isNameValid(event.target.value) && this.ipChecked ? this.enableCreateBtn() : this.disableCreateBtn();
         });
         this.nameInput = nameInput;
         this.modal.append(nameInput);
@@ -47,7 +59,8 @@ export class Modal {
         if (typeof ip !== 'string') return false;
 
         const regex = /^(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)){3}$/;
-        return regex.test(ip);
+        this.ipChecked = regex.test(ip);
+        return this.ipChecked;
     }
 
     renderIpInput() {
@@ -56,7 +69,7 @@ export class Modal {
         IpInput.placeholder = 'Enter IP address';
 
         IpInput.addEventListener('input', (event) => {
-            this.isIpValid(event.target.value) ? this.enableCreateBtn() : this.disableCreateBtn();
+            this.isIpValid(event.target.value) && this.nameChecked ? this.enableCreateBtn() : this.disableCreateBtn();
         });
     
         this.IpInput = IpInput;
@@ -76,16 +89,16 @@ export class Modal {
         this.createBtn.style.backgroundColor = '#1d4ed8';
         this.createBtn.style.cursor = 'pointer';
 
-        const controller = new AbortController();
-        this.controller = controller;
+        this.#controller = new AbortController();
+        const { signal } = this.#controller;
 
         this.createBtn.addEventListener('mouseenter', () => {
             this.createBtn.style.backgroundColor = '#005a9e'
-        }, {signal: this.controller.signal });
+        }, { signal });
 
         this.createBtn.addEventListener('mouseleave', () => {
             this.createBtn.style.backgroundColor = '#1d4ed8'
-        }, {signal: this.controller.signal });
+        }, { signal });
 
         this.createBtn.addEventListener('click', async () => {
 
@@ -98,15 +111,17 @@ export class Modal {
                 await this.onSaveCallback();
                 this.close();
             }
-        }, {signal: this.controller.signal });
+        }, { signal });
 
     }
 
     disableCreateBtn() {
         this.createBtn.style.cursor = 'default';
         this.createBtn.style.backgroundColor = '#4b4e54';
-        this.controller.abort();
-        this.createBtn.removeEventListener('click', () => {});
+        if (this.#controller) {
+            this.#controller.abort();
+            this.#controller = null;
+        }
     }
 
     handleClick(event) {
