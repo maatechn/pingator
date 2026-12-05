@@ -179,6 +179,28 @@ body {
 }
 
 
+/* CONTEXT MENU */
+.context-menu {
+  position: fixed;
+  background-color: #1e1e1e;
+  padding: 10px 0;
+  border-radius: 5px;
+  list-style: none;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  user-select: none;
+}
+
+.context-menu li {
+  padding: 10px;
+}
+
+.context-menu li:hover {
+  background-color: #e81123;
+  cursor: pointer;
+}
+
+
 /* ADD BUTTON */
 #add-btn-card {
   background: none;

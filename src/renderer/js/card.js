@@ -1,4 +1,5 @@
 export class Card {
+    contextMenu = null;
 
     constructor(name, ip) {
         this.name = name;
@@ -37,20 +38,45 @@ export class Card {
                 <span class="host-card__ip">${this.ip}</span>
             </div>
         `;
+
+        card.addEventListener('contextmenu', (event) => {
+            this.viewContextMenu(event.clientX, event.clientY);
+        });
         
-        // draft
-        card.addEventListener('click', async () => {
+        this.card = card;
+        Card.grid.append(card);
+    }
+
+    viewContextMenu(x, y) {
+        if (this.contextMenu) {
+            this.contextMenu.remove();
+        }
+
+        const contextMenu = document.createElement('ul');
+        contextMenu.className = 'context-menu';
+        contextMenu.innerHTML = '<li>Delete</li>';
+
+        console.log('x: ' + x + ' y: ' + y);
+        Object.assign(contextMenu.style, {
+            top: y + 'px',
+            left: x + 'px'
+        });
+
+        contextMenu.addEventListener('click', async () => {
+
+            this.contextMenu.remove();
 
             let data = await window.api.loadJson();
             data = data.filter(item => item.name !== this.name);
 
             const result = await window.api.saveJson(data);
             if (result.success) {
-                card.remove()
+                this.card.remove()
             }
         });
 
-        Card.grid.append(card);
+        this.contextMenu = contextMenu;
+        document.querySelector('main').append(contextMenu);
     }
 
     static viewAddButton(modal) {
