@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 
 const { launchPermited } = require('./init.js');
+const { startPing } = require('./checker.js');
 const Store = require('./storage.js');
 
 const filePath = path.join(app.getPath('userData'), 'data.json');
@@ -49,6 +50,9 @@ function createWindow() {
     const store = new Store(filePath);
     return store.load();
   });
+
+  // test
+  startPing()
 
 }
 
