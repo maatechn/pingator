@@ -1,21 +1,16 @@
 const ping = require('ping');
 
-const test_hosts = [
-    '0.0.0.0',
-    '192.168.1.1',
-    '127.0.0.1'
-];
+const Store = require('./storage.js');
 
-async function checkHosts() {
+async function checkHosts(data) {
 
-  const promises = test_hosts.map(async (host) => {
-    const res = await ping.promise.probe(host, {
-      timeout: 2,
-    });
+  const promises = data.map(async (host) => {
+    const res = await ping.promise.probe(host.ip, { timeout: 2 });
     return {
-      host: res.host,
+      name: host.name,
+      ip: host.ip,
       alive: res.alive,
-      time: res.alive ? Math.round(res.time) : null, 
+      time: res.alive ? Math.round(res.time) : null,
     };
   });
 
@@ -24,10 +19,14 @@ async function checkHosts() {
 }
 
 async function startPing() {
-    while (true) {
-        const statuses = await checkHosts();
-        console.log(statuses);
-    }
+
+  const store = new Store();
+  const data = store.load();
+
+  while (data) {
+      const statuses = await checkHosts(data);
+      console.log(statuses);
+  }
 }
 
 module.exports = { startPing };
