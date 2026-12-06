@@ -49,7 +49,7 @@ function createWindow() {
   });
 
   // test
-  startPing()
+  startPing(mainWindow)
 
 }
 

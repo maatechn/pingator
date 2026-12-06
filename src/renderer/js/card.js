@@ -7,7 +7,11 @@ export class Card {
     }
 
     setStatus(status) {
-
+        //draft
+        const container = this.card.querySelector('.status-badge');
+        if (container.classList.length > 1) return;
+        container.classList.add('status-badge--' + status);
+        container.insertAdjacentText('afterbegin', status.charAt(0).toUpperCase() + status.slice(1));
     }
 
     static createGrid() {
@@ -27,9 +31,8 @@ export class Card {
 
         card.innerHTML = `
             <div class="host-card__header">
-                <span class="status-badge status-badge--offline">
+                <span class="status-badge">
                     <span class="status-dot"></span>
-                    Offline
                 </span>
             </div>
             <div class="host-card__name" title="${this.name}">${this.name}</div>

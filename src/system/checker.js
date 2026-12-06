@@ -18,14 +18,14 @@ async function checkHosts(data) {
   return results.map((r) => (r.status === 'fulfilled' ? r.value : null)).filter(Boolean);
 }
 
-async function startPing() {
+async function startPing(win) {
 
   const store = new Store();
   const data = store.load();
 
   while (data) {
       const statuses = await checkHosts(data);
-      console.log(statuses);
+      win.webContents.send('data-update', statuses);
   }
 }
 

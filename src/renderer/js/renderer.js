@@ -21,12 +21,27 @@ window.api.onPush((result) => {
     }
 });
 
+let cards = [];
+
+window.api.onDataUpdate((data) => {
+    //draft
+    for (const { name, ip, alive } of data) {
+        cards.map((card) => {
+            if (name === card.name) {
+                card.setStatus(alive ? 'online' : 'offline');
+            }
+        });
+    }
+});
+
 async function updateContent() {
     Card.clearGrid();
+    cards = [];
     const data = await window.api.loadJson();
     for (const { name, ip } of data) {
         const card = new Card(name, ip);
         card.view();
+        cards.push(card);
     }
     Card.viewAddButton(modal);
 }
