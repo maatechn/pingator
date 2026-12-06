@@ -1,10 +1,12 @@
+const { app } = require('electron');
 const fs = require('fs');
+const path = require('path');
 
 class Store {
+    filePath = path.join(app.getPath('userData'), 'data.json');
     
-    constructor(filePath) {
-        this.filePath = filePath;
-        this.isExist = fs.existsSync(filePath);
+    constructor() {
+        this.isExist = fs.existsSync(this.filePath);
         if (!this.isExist) {
             this.save([]);
         }

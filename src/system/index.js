@@ -5,9 +5,6 @@ const { launchPermited } = require('./init.js');
 const { startPing } = require('./checker.js');
 const Store = require('./storage.js');
 
-const filePath = path.join(app.getPath('userData'), 'data.json');
-console.log('FILE PATH: ' + filePath);
-
 function createWindow() {
 
   const mainWindow = new BrowserWindow({
@@ -42,12 +39,12 @@ function createWindow() {
 
   ipcMain.handle('save-json', async (event, data) => {
     console.log('DATA: ' + data);
-    const store = new Store(filePath);
+    const store = new Store();
     return store.save(data);
   });
 
   ipcMain.handle('load-json', async () => {
-    const store = new Store(filePath);
+    const store = new Store();
     return store.load();
   });
 
