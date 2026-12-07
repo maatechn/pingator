@@ -1,17 +1,19 @@
 {
   "name": "pingator",
-  "version": "1.0.0",
-  "description": "",
-  "main": "main.js",
+  "version": "0.1.0",
+  "description": "Desktop app for network testing powered by Electron",
+  "main": "src/system/index.js",
   "scripts": {
-    "start": "electron ./src/system/index.js"
+    "start": "electron ./src/system/index.js",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/maatechn/pingator.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "github.com/maatechn",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
@@ -19,6 +21,8 @@
   },
   "homepage": "https://github.com/maatechn/pingator#readme",
   "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@reforged/maker-appimage": "^6.0.0",
     "electron": "^45.3.3"
   },
   "dependencies": {

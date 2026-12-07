@@ -8,7 +8,7 @@ class Store {
     constructor() {
         this.isExist = fs.existsSync(this.configPath);
         if (!this.isExist) {
-            this.save([]);
+            this.#saveConfig([]);
         }
     }
 

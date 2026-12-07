@@ -19,7 +19,7 @@ function createWindow() {
       nodeIntegration: false
     }
   });
-  mainWindow.loadFile('../renderer/index.html');
+  mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
 
   ipcMain.on('window-minimize', () => mainWindow.minimize());
   ipcMain.on('window-maximize', () => {
