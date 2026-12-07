@@ -1,6 +1,10 @@
 const ping = require('ping');
+const { setTimeout } = require('node:timers/promises');
 
 const Store = require('./storage.js');
+const store = new Store();
+let hosts = store.getAllHosts();
+let startPing = null;
 
 async function checkHosts(data) {
 
@@ -18,15 +22,27 @@ async function checkHosts(data) {
   return results.map((r) => (r.status === 'fulfilled' ? r.value : null)).filter(Boolean);
 }
 
-async function startPing(win) {
+async function pingWorker(win) {
+  while (true) {
 
-  const store = new Store();
-  const data = store.load();
-
-  while (data) {
-      const statuses = await checkHosts(data);
-      win.webContents.send('data-update', statuses);
+    if (hosts.length === 0) {
+      await new Promise((resolve) => {
+        startPing = resolve;
+      });
+    }
+    const statuses = await checkHosts(hosts);
+    console.log(statuses);
+    win.webContents.send('data-update', statuses);
+    await setTimeout(2000);
   }
 }
 
-module.exports = { startPing };
+async function refreshHosts() {
+  hosts = await store.getAllHosts();
+  if (startPing) {
+    startPing();
+    startPing = null;
+  }
+}
+
+module.exports = { pingWorker, refreshHosts };

@@ -2,8 +2,10 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 
 const { launchPermited } = require('./init.js');
-const { startPing } = require('./checker.js');
+const { pingWorker, refreshHosts } = require('./checker.js');
 const Store = require('./storage.js');
+
+const store = new Store();
 
 function createWindow() {
 
@@ -38,22 +40,22 @@ function createWindow() {
   });
 
   ipcMain.handle('get-all-hosts', async () => {
-    const store = new Store();
     return store.getAllHosts();
   });
 
   ipcMain.handle('create-host', async (event, data) => {
-    const store = new Store();
-    return store.createHost(data);
+    const result = store.createHost(data);
+    refreshHosts();
+    return result;
   });
 
   ipcMain.handle('delete-host', async (event, data) => {
-    const store = new Store();
-    return store.deleteHost(data);
+    const result = store.deleteHost(data);
+    refreshHosts();
+    return result;
   });
 
-  // test
-  //startPing(mainWindow)
+  pingWorker(mainWindow);
 
 }
 
