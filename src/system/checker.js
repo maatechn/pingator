@@ -30,8 +30,8 @@ async function pingWorker(win) {
         startPing = resolve;
       });
     }
+
     const statuses = await checkHosts(hosts);
-    console.log(statuses);
     win.webContents.send('data-update', statuses);
     await setTimeout(2000);
   }

@@ -60,7 +60,6 @@ export class Card {
         contextMenu.className = 'context-menu';
         contextMenu.innerHTML = '<li>Delete</li>';
 
-        console.log('x: ' + x + ' y: ' + y);
         Object.assign(contextMenu.style, {
             top: y + 'px',
             left: x + 'px'
