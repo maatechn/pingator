@@ -38,8 +38,8 @@ async function updateContent() {
     Card.clearGrid();
     cards = [];
     const data = await window.api.getAllHosts();
-    for (const { name, ip } of data) {
-        const card = new Card(name, ip);
+    for (const { id, name, ip } of data) {
+        const card = new Card(id, name, ip);
         card.view();
         cards.push(card);
     }

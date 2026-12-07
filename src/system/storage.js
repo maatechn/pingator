@@ -18,13 +18,19 @@ class Store {
 
     createHost(host) {
         const data = this.#loadConfig();
-        data.push(host);
+
+        let id = 1;
+        if (data.length !== 0) {
+            id = data.length + 1;
+        }
+
+        data.push(Object.assign({'id': id}, host));
         return this.#saveConfig(data);
     }
 
-    deleteHost(name) {
+    deleteHost(id) {
         const data = this.#loadConfig();
-        const newData = data.filter(item => item.name !== name);
+        const newData = data.filter(item => item.id !== id);
         return this.#saveConfig(newData);
     }
 

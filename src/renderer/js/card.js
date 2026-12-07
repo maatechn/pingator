@@ -1,7 +1,8 @@
 export class Card {
     contextMenu = null;
 
-    constructor(name, ip) {
+    constructor(id, name, ip) {
+        this.id = id;
         this.name = name;
         this.ip = ip;
     }
@@ -69,7 +70,7 @@ export class Card {
 
             this.contextMenu.remove();
 
-            const result = await window.api.deleteHost(this.name);
+            const result = await window.api.deleteHost(this.id);
 
             if (result.success) {
                 this.card.remove()
