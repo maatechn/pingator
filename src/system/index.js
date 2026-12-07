@@ -37,19 +37,23 @@ function createWindow() {
     }
   });
 
-  ipcMain.handle('save-json', async (event, data) => {
-    console.log('DATA: ' + data);
+  ipcMain.handle('get-all-hosts', async () => {
     const store = new Store();
-    return store.save(data);
+    return store.getAllHosts();
   });
 
-  ipcMain.handle('load-json', async () => {
+  ipcMain.handle('create-host', async (event, data) => {
     const store = new Store();
-    return store.load();
+    return store.createHost(data);
+  });
+
+  ipcMain.handle('delete-host', async (event, data) => {
+    const store = new Store();
+    return store.deleteHost(data);
   });
 
   // test
-  startPing(mainWindow)
+  //startPing(mainWindow)
 
 }
 

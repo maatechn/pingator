@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('api', {
   onDataUpdate: (callback) => {
     ipcRenderer.on('data-update', (event, data) => callback(data));
   },
-  saveJson: (data) => ipcRenderer.invoke('save-json', data),
-  loadJson: () => ipcRenderer.invoke('load-json')
+  getAllHosts: () => ipcRenderer.invoke('get-all-hosts'),
+  createHost: (data) => ipcRenderer.invoke('create-host', data),
+  deleteHost: (data) => ipcRenderer.invoke('delete-host', data)
 });

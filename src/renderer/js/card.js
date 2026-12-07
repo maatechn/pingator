@@ -69,13 +69,12 @@ export class Card {
 
             this.contextMenu.remove();
 
-            let data = await window.api.loadJson();
-            data = data.filter(item => item.name !== this.name);
+            const result = await window.api.deleteHost(this.name);
 
-            const result = await window.api.saveJson(data);
             if (result.success) {
                 this.card.remove()
             }
+
         });
 
         this.contextMenu = contextMenu;

@@ -37,7 +37,7 @@ window.api.onDataUpdate((data) => {
 async function updateContent() {
     Card.clearGrid();
     cards = [];
-    const data = await window.api.loadJson();
+    const data = await window.api.getAllHosts();
     for (const { name, ip } of data) {
         const card = new Card(name, ip);
         card.view();

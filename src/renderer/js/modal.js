@@ -102,17 +102,13 @@ export class Modal {
 
         this.createBtn.addEventListener('click', async () => {
 
-            const data = await window.api.loadJson();
-            console.log(data);
-            data.push({ name: this.nameInput.value, ip: this.IpInput.value });
-
-            const result = await window.api.saveJson(data);
+            const host = { name: this.nameInput.value, ip: this.IpInput.value };
+            const result = await window.api.createHost(host);
             if (result.success) {
                 await this.onSaveCallback();
                 this.close();
             }
         }, { signal });
-
     }
 
     disableCreateBtn() {

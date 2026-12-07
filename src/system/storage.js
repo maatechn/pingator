@@ -3,33 +3,49 @@ const fs = require('fs');
 const path = require('path');
 
 class Store {
-    filePath = path.join(app.getPath('userData'), 'data.json');
+    configPath = path.join(app.getPath('userData'), 'data.json');
     
     constructor() {
-        this.isExist = fs.existsSync(this.filePath);
+        this.isExist = fs.existsSync(this.configPath);
         if (!this.isExist) {
             this.save([]);
         }
     }
 
-    save(data) {
+    getAllHosts() {
+        return this.#loadConfig();
+    }
+
+    createHost(host) {
+        const data = this.#loadConfig();
+        data.push(host);
+        return this.#saveConfig(data);
+    }
+
+    deleteHost(name) {
+        const data = this.#loadConfig();
+        const newData = data.filter(item => item.name !== name);
+        return this.#saveConfig(newData);
+    }
+
+    #saveConfig(data) {
         try {
-            fs.writeFileSync(this.filePath, JSON.stringify(data, null, 2), 'utf-8');
+            fs.writeFileSync(this.configPath, JSON.stringify(data, null, 2), 'utf-8');
             return { success: true };
         } catch (error) {
             return { success: false, error: error.message };
         }
     }
 
-    load() {
+    #loadConfig() {
         try {
-            if (fs.existsSync(this.filePath)) {
-                const rawData = fs.readFileSync(this.filePath, 'utf-8');
+            if (fs.existsSync(this.configPath)) {
+                const rawData = fs.readFileSync(this.configPath, 'utf-8');
                 return JSON.parse(rawData);
             }
             return null;
         } catch (error) {
-            console.error('Ошибка чтения JSON:', error);
+            console.error('JSON reading error:', error);
             return null;
         }
     }
